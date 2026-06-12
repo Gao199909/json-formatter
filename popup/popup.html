@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>JSON Formatter</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>JSON Formatter</h1>
+      </div>
+      <div class="toolbar">
+        <button id="format" class="primary">Format</button>
+        <button id="minify">Minify</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+    </header>
+
+    <div class="panes">
+      <textarea id="input" spellcheck="false" placeholder='Paste JSON here, e.g. {"name":"ada","tags":["js","json"]}'></textarea>
+      <pre id="output" class="output"><code>Formatted output appears here.</code></pre>
+    </div>
+
+    <footer>
+      <span id="status" class="status ok">Ready</span>
+      <span id="stats" class="stats"></span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

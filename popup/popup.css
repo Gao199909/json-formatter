@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 560px;
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f1115;
+  color: #e6e6e6;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #21242b;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #14a800; box-shadow: 0 0 8px #14a800; }
+h1 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.toolbar { display: flex; gap: 6px; }
+
+button {
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #2c3038;
+  background: #1a1d23;
+  color: #e6e6e6;
+}
+button:hover { background: #23272f; }
+.primary { background: #14a800; border-color: #14a800; color: #fff; font-weight: 600; }
+.primary:hover { background: #128f00; }
+.ghost { background: transparent; }
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 320px;
+}
+
+textarea, .output {
+  margin: 0;
+  height: 100%;
+  padding: 12px;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  border: none;
+  overflow: auto;
+}
+
+textarea {
+  resize: none;
+  background: #0f1115;
+  color: #cdd3de;
+  border-right: 1px solid #21242b;
+}
+textarea:focus { outline: none; }
+
+.output { background: #0b0d10; color: #cdd3de; white-space: pre; }
+.output code { font-family: inherit; }
+
+/* syntax highlight */
+.tok-key { color: #7ee787; }
+.tok-str { color: #a5d6ff; }
+.tok-num { color: #f0883e; }
+.tok-bool { color: #d2a8ff; }
+.tok-null { color: #ff7b72; }
+.tok-punc { color: #8b949e; }
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid #21242b;
+  font-size: 12px;
+}
+.status { font-weight: 600; }
+.status.ok { color: #7ee787; }
+.status.err { color: #ff7b72; }
+.stats { color: #8b949e; }

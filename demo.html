@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JSON Formatter — Demo</title>
+    <link rel="stylesheet" href="popup/popup.css" />
+    <style>
+      body { width: auto; }
+      .frame {
+        max-width: 560px;
+        margin: 40px auto;
+        border: 1px solid #21242b;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      }
+      .page { min-height: 100vh; background: #070809; padding: 1px; }
+    </style>
+  </head>
+  <body class="page">
+    <div class="frame">
+      <header>
+        <div class="brand"><span class="dot"></span><h1>JSON Formatter</h1></div>
+        <div class="toolbar">
+          <button id="format" class="primary">Format</button>
+          <button id="minify">Minify</button>
+          <button id="clear" class="ghost">Clear</button>
+        </div>
+      </header>
+      <div class="panes">
+        <textarea id="input" spellcheck="false"></textarea>
+        <pre id="output" class="output"><code></code></pre>
+      </div>
+      <footer>
+        <span id="status" class="status ok">Ready</span>
+        <span id="stats" class="stats"></span>
+      </footer>
+    </div>
+
+    <script>
+      // Seed with sample data so the demo looks alive for a screenshot.
+      window.chrome = { storage: { local: { get: (k, cb) => cb({}), set: () => {} } } };
+    </script>
+    <script src="popup/popup.js"></script>
+    <script>
+      document.getElementById("input").value =
+        '{"id":42,"name":"Ada Lovelace","active":true,"score":98.5,"tags":["analytical-engine","mathematics"],"meta":{"born":1815,"note":null}}';
+      document.getElementById("format").click();
+    </script>
+  </body>
+</html>
